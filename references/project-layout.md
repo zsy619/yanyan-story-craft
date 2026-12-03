@@ -1,59 +1,70 @@
-# 项目目录与记忆模板
+# 项目目录与记忆模板（Novel-Project）
 
-来源：分享页「单部小说的记忆结构」，名称改为与本技能阶段产出对齐。目录名可用中文或英文，统一即可。**只在用户项目里建，不写进技能库。**
+来源：分享页「单部小说的记忆结构」，已按盐选术语改造：**小节**文件名可带顺序号，**小节标题不得带序号字样**；版本放 `versions/`。目录由 [scripts/yanyan_init.py](../scripts/yanyan_init.py) 一键生成，用 [scripts/yanyan_check_project.py](../scripts/yanyan_check_project.py) 体检。**只在使用者项目里建，不写进技能库。**
 
 ```
 <项目根>/
-├── 00-接单卡.md           阶段0：形态、字数目标、题材、拒稿史、授权范围
-├── 01-选题卡.md           阶段1：候选、选定理由、简介草案、研究摘要
-├── 02-大纲/
-│   ├── 人物表.md  情感曲线.md  反转表.md  单元表.md  分节表.md  结局说明.md
-├── 03-正文/               每小节一个文件；标题行不带序号字样
-├── 04-连续性/
-│   ├── 故事圣经.md         已确认的设定、人物、规则（已确认即不擅改）
-│   ├── 人物状态表.md       身份、年龄、性格、当前情绪、已知信息
-│   ├── 事件时间线.md       时间、地点、人物、因果
-│   ├── 伏笔登记表.md       埋设小节、线索、计划回收小节、状态
-│   ├── 知情表.md           谁知道什么、谁不知道
-│   ├── 规则表.md           故事规则、限制、例外、已确认事实
-│   ├── 线索表.md           （仅悬疑）证据、获得时点、谁掌握
-│   └── 场面类型账.md       已用过的场面类型（防程序性重复，本技能新增）
-├── 05-审稿/
-│   ├── 小节审查/  风格对照清单.md  拒稿自检.md  审稿报告.md  修订计划.md
-├── 06-版本/               v1/ v2/ final/ 每次修订另存，不覆盖
-├── 07-交付包/             见 submission-and-postmortem.md
-└── 金句清单.md  授权记录.md  复盘.md
+├── project.md                 项目基本信息：形态、字数目标、题材、拒稿史、授权范围、确认点
+├── concept.md                 核心创意：选题卡、候选卡、简介草案、研究摘要
+├── positioning.md             题材与读者定位
+├── style-parameters.md        语感参数（样章后记录）
+├── authorization-log.md       授权记录（只记用户亲口授权）
+├── golden-lines.md            金句清单
+├── postmortem.md              拒稿复盘
+│
+├── characters/
+│   ├── protagonist.md  antagonist.md  supporting-characters.md
+├── world/
+│   └── setting.md             （时间线与规则表在 continuity/）
+├── outline/
+│   ├── synopsis.md  full-outline.md
+│   ├── section-plan.md        分节表（每行一个小节）
+│   └── unit-plan.md           单元表（中篇、长篇）
+│
+├── manuscript/                每小节一个文件；文件名可带顺序号，标题行不带序号字样
+│   ├── section-001-<简短标题>.md
+│   └── …
+│
+├── continuity/
+│   ├── story-bible.md         已确认的设定、人物、规则（已确认即不擅改）
+│   ├── character-state.md     人物状态表
+│   ├── event-timeline.md      事件时间线
+│   ├── foreshadowing.md       伏笔登记表
+│   ├── information-ledger.md  信息知情表
+│   ├── world-rules.md         世界规则表
+│   ├── clue-ledger.md         线索表（仅悬疑）
+│   └── scene-type-ledger.md   场面类型账（防程序性重复，本技能新增）
+│
+├── review/
+│   ├── section-reviews/       小节审查
+│   ├── style-checklist.md     22 条风格对照 + 拒稿自检
+│   ├── review-report-*.md     独立审稿报告（每次一份，随被审版本）
+│   └── revision-plan.md       修订计划与修改前后对比
+│
+├── versions/                  v1/ v2/ final/，每次修订另存，不覆盖
+└── delivery/
+    ├── delivery-checklist.md  交付包清单与一致性核对
+    └── originality-check.md   原创性与版权风险检查（人工）
 ```
 
-## 五类连续性记忆（取自分享页，逐类必建，长篇尤其）
-1. 人物状态表
-2. 事件时间线
-3. 伏笔登记表
-4. 信息知情表（例：悬疑里，凶手不能知道尚未被发现的证据，主角不能提前用未获得的信息）
-5. 世界规则表
+## 五类连续性记忆（逐类必建，长篇尤其）
+1. 人物状态表 `continuity/character-state.md`
+2. 事件时间线 `continuity/event-timeline.md`
+3. 伏笔登记表 `continuity/foreshadowing.md`
+4. 信息知情表 `continuity/information-ledger.md`（例：悬疑里，凶手不能知道尚未被发现的证据，主角不能提前使用尚未获得的信息）
+5. 世界规则表 `continuity/world-rules.md`
 
-## 每小节「本节记录」（取自分享页章节输出格式，去掉序号）
-```
-- 本节核心事件：
-- 主角状态变化：
-- 新增人物信息：
-- 新增线索：
-- 已埋伏笔：
-- 已回收伏笔：
-- 场面类型（用于防重复）：
-- 本节末钩子：
-- 下一节衔接：
-```
-记录文件与正文分开存放，投稿用的正文里不得混入记录。
+## 小节文件与「本节创作记录」
+格式见 [templates/section-template.md](../templates/section-template.md)。创作记录放在小节文件末尾的标记区，**不进入投稿正文**：体检脚本会自动忽略，导出时删除。
 
-## 写作前读档（取自分享页 chapter-writing）
-接单卡、选题卡、故事圣经、人物表、时间线、分节表、伏笔表、上一节正文与摘要。缺关键资料，不擅改已确认设定。
+## 写作前读档
+项目信息、核心创意、故事圣经、人物档案、事件时间线、分节表、伏笔登记表、语感参数、上一小节正文与摘要。缺关键资料，不擅改已确认设定。
 
-## 知识库 K01–K10 的取舍
-分享页的 K01–K10 是跨作品长期库。本技能只保留与单个项目有关的：
-- K09 审稿标准 → `references/review-checklist.md`、`quality-gates.md`
-- K10 经验复盘 → 教训表与 `复盘.md`
-- K01 盐言风格 → `evidence-boundary.md`（带来源级别）
-- K05–K08 人物、世界、情节、项目 → 本目录的 04-连续性 与其余文件
-- K02 案例、K03 方法、K04 创意：用户自建，不放进技能；案例拆解不得保存他人正文。
-- 不采用 Obsidian 作为必需项（分享页只是推荐配置，与技能无关）。
+## 与知识库 K01–K10 的关系
+单部作品的事实基准在本目录；跨作品的长期资产在 [knowledge/](../knowledge/README.md)：
+- K09 审稿标准 → [modules/quality-review.md](../modules/quality-review.md)、[review-checklist.md](review-checklist.md)、[quality-gates.md](quality-gates.md)
+- K10 经验复盘 → [knowledge/K10-lessons/lessons.md](../knowledge/K10-lessons/lessons.md) 与项目内 `postmortem.md`
+- K01 盐言风格 → [evidence-boundary.md](evidence-boundary.md)、[knowledge/K01-yanyan-style/](../knowledge/K01-yanyan-style/README.md)
+- K05–K08 人物、世界、情节、项目 → 本目录的 `characters/`、`world/`、`continuity/` 经提炼后写回
+- K02 案例、K03 方法、K04 创意：使用者自建；案例拆解不得保存他人正文
+- 不采用 Obsidian 作为必需项；使用者愿意时可同步，路径由使用者设定

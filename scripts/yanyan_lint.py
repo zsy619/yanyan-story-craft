@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """盐言稿件体检（只读）：小节字数、对话占比、标题序号字样、碎句比。
-用法：python3 yanyan_lint.py 稿件.md [--min 2000] [--max 8000]
+用法：python3 yanyan_lint.py 稿件.md|稿件目录 [--min 2000] [--max 8000]
 约定：一个小节 = 以「# 」或「## 」开头的标题行 + 其后正文。无标题则整篇算一节。
+给目录时，按文件名排序读取其中所有 .md（如项目的 manuscript/）。
+小节文件末尾的「本节创作记录」区（由 <!-- 本节创作记录 --> 标记起，到下一个标题或文件结尾）不计入正文。
 对话占比是二手口径的参考值，不是平台硬指标。字数＝汉字数（不含标点）。"""
 import re, sys, argparse
 
@@ -15,7 +17,32 @@ TITLE_BAD = [
 HAN = re.compile(r"[\u4e00-\u9fff]")
 QUOTE = re.compile(r"「([^」]*)」")
 
+REC = re.compile(r"^\s*<!--\s*本节创作记录")
+
+def strip_records(text):
+    out, skip = [], False
+    for ln in text.splitlines():
+        if REC.match(ln):
+            skip = True
+            continue
+        if skip and re.match(r"^#{1,2}\s", ln):
+            skip = False
+        if not skip:
+            out.append(ln)
+    return "\n".join(out)
+
+def load(path):
+    from pathlib import Path
+    p = Path(path)
+    if p.is_dir():
+        files = sorted(p.rglob("*.md"))
+        if not files:
+            sys.exit(f"目录里没有 .md 文件：{path}")
+        return "\n".join(f.read_text(encoding="utf8") for f in files)
+    return p.read_text(encoding="utf8")
+
 def split(text):
+    text = strip_records(text)
     secs, title, buf = [], None, []
     for ln in text.splitlines():
         m = re.match(r"^#{1,2}\s+(.*)", ln)
@@ -34,7 +61,7 @@ def main():
     ap.add_argument("file"); ap.add_argument("--min", type=int, default=2000)
     ap.add_argument("--max", type=int, default=8000)
     a = ap.parse_args()
-    secs = split(open(a.file, encoding="utf8").read())
+    secs = split(load(a.file))
     warn = 0
     print(f"小节数 {len(secs)}（字数区间参考 {a.min}-{a.max}，来自平台手册，投稿前以最新手册为准）")
     print("序号|标题|汉字|对话占比|碎句比|提示")

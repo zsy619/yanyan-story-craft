@@ -1,73 +1,61 @@
-# yanyan-story-craft
+# yanyan-story-craft · 盐言小说全流程技能（v2.0.0）
 
-盐言故事（知乎盐选）小说的全流程技能，简体中文。版本 1.0.0（2026-12-03）。
+面向盐言故事（知乎盐选）的小说创作技能：从接单判形态、市场与风格研究、选题、大纲与分节表、小节正文，到连贯性检查、去 AI 腔、独立质量审查、交付包与投稿前闸门、拒稿复盘与重投。整套是**一个技能**：根目录只有一个 `SKILL.md`（总路由），其余都是它链接的普通 Markdown 与脚本。
 
-## 做什么、什么时候用
+## 它不是什么
+- 不是「输入提示词、生成小说」的一次性生成器：按阶段走，有关卡，有创作记忆，创作与审稿分离。
+- 不保证过稿或签约；不提供热度、完读率、榜单、稿费数字（查不到就写「未找到」）。
+- 不替你发布、申请签约、重投：这些动作必须你亲口授权；遇到实名、付款、扫码、验证码就停手。
+- 盐言没有官方成文的叙事风格规范，风格建议一律标来源级别，只当「倾向」。
 
-本技能专管盐言平台的题材、风格、规则和投稿流程，短篇与长篇连载都管。覆盖接单判形态、选题、大纲、正文制作、盐言风格核对、交付与投稿前闸门、拒稿复盘。
-
-这些说法会用到它：「写盐言小说」「写盐选小说」「按盐言风格写/改」「盐选题审稿」「盐言风格对照清单」「盐选申签前自检」「盐言拒稿复盘」，以及盐言故事、盐选专栏、盐选长篇/中篇/短篇、小节标题序号、盐选拒稿原因。
-
-已有稿件只做核对时，从阶段 4 进入。被拒稿后复盘时，从阶段 5 的复盘流程进入。先看 `SKILL.md`；细节在 `references/`，按需读，不必一次全读。
-
-## 和同族技能怎么分
-
-- **short-story-craft**：文学短篇、微型小说、不追平台口味的修订。
-- **long-story-craft**：番茄、七猫、起点等网文长篇。
-- **novel-expert-team**：多平台总编调度，以及合规、发布包。
-- **story-short-write**：按平台套路写短平快爆款短篇。
-- **本技能**：盐言平台的题材、风格、规则和投稿流程。
-
-盐言长篇连载的连续性账本、伏笔债务表，可借 long-story-craft 的做法；章节正文去 AI 腔可借 short-story-craft 的五道门。借用时只取步骤，不照搬它们的平台口径。short-story-craft 与 long-story-craft 自己写明：盐言/网文平台短篇走 story-short-write，平台规则与投稿不归 long-story-craft 管，所以本技能自带平台规则与投稿闸门。
-
-## 阶段 0–5
-
-先走阶段 0 判形态，再按 1→5 顺序走。每阶段有入口、做什么、产出、出口闸门；闸门没过不进下一步。确认前一律标「草案」。关卡标准见 `references/quality-gates.md`。
-
-| 阶段 | 做什么 | 对应分享页 8 阶段 | 关卡 | 用户确认点 |
-|---|---|---|---|---|
-| 0 接单与形态 | 判形态、字数规则、题材风险 | — | — | 形态与授权范围 |
-| 1 选题 | 研究（只用可核实来源）、候选、钩子、简介草案 | 01 市场研究、02 选题策划 | G1 | 选题 |
-| 2 大纲 | 人物、情感线、反转、单元、分节表、结局 | 03 故事架构 | G2 | 大纲 |
-| 3 制作 | 3a 样章试写；3b 逐小节正文与账本 | 04 试写验证、05 正文创作 | G3、G4 | 样章语感 |
-| 4 核对与修订 | 机器体检、22 条清单、独立审稿、修订循环 | 06 专业审查、07 多轮修订 | G5、G6 | 完稿 |
-| 5 交付与投稿前闸门 | 一致性、交付包、授权、复盘 | 08 投稿准备 | — | 投稿授权 |
-
-角色是一人多帽（总编、研究与选题、架构、正文、润色、连贯性、独立审稿、悬疑推理仅悬疑题材）。独立审稿必须与写稿分开。见 `references/roles.md`。
-
-## 文件索引
-
-- `SKILL.md`：技能正文。用法、阶段 0–5、角色、可选命令、铁律、证据边界简版、与同族技能的衔接。
-- `CHANGELOG.md`：版本记录。1.0.0（2026-12-03）为首版。
-- `scripts/yanyan_lint.py`：只读体检。小节字数、对话占比、标题序号字样、碎句比。
-- `references/drafting-guide.md`：正文制作细则与改写示范（无具体书名）。
-- `references/evidence-boundary.md`：证据分级。哪些官方、哪些二手、哪些未核实。
-- `references/platform-rules.md`：篇幅、申签、小节、标题与编辑器规则（官方口径为主）。
-- `references/project-layout.md`：作品项目目录、五类连续性记忆、「本节记录」模板。
-- `references/quality-gates.md`：质量关卡 G1–G6、评分口径、修订轮次。
-- `references/review-checklist.md`：22 条风格对照清单模板，以及拒稿原因自检。
-- `references/roles.md`：角色分工（一人多帽）、独立审稿规则、问题单格式。
-- `references/share-link-notes.md`：外部分享页的采用/未采用清单与冲突表。
-- `references/submission-and-postmortem.md`：交付一致性、投稿授权、拒稿复盘。
-- `references/topic-and-outline.md`：选题打分与大纲模板、分节表。
-- `README.md`：本说明。
-
-## 运行体检脚本
-
-`scripts/yanyan_lint.py` 只读，不改稿。一个小节等于以 `# ` 或 `## ` 开头的标题行加上其后正文；没有标题则整篇算一节。字数是汉字数（不含标点）。对话占比是二手口径的参考值，不是平台硬指标。提示是线索，不是判决。
-
-```bash
-python3 scripts/yanyan_lint.py --help
-python3 scripts/yanyan_lint.py 稿件.md
-python3 scripts/yanyan_lint.py 稿件.md --min 2000 --max 8000
+## 目录结构
+```
+yanyan-story-craft/
+├── SKILL.md                  总路由：默认配置、阶段地图、关卡、命令表、铁律、文件索引
+├── README.md                 本文件
+├── CHANGELOG.md              版本记录与 1.x → 2.0.0 迁移表
+├── agents/                   13 张角色卡 E00–E12（总编 + 12 专家，含独立审稿）
+├── modules/                  12 个模块：研究、拆解、选题、大纲、人物、正文、悬疑、连贯性、润色、质量审查、投稿准备、原创性检查
+├── templates/                项目、创意、人物、大纲、分节表、小节、审稿报告、修订计划、交付清单、授权记录、拒稿复盘 + continuity/ 连续性表
+├── workflows/                full-creation · short-story · long-story · revision
+├── knowledge/                K01–K10 知识库设计（K01、K09、K10 有种子内容）
+├── references/               platform-rules · evidence-boundary · review-checklist · quality-gates · project-layout · share-link-notes
+└── scripts/
+    ├── yanyan_lint.py            稿件体检：小节字数、对话占比、标题序号字样、碎句比
+    ├── yanyan_init.py            生成新项目目录（不覆盖已有文件）
+    └── yanyan_check_project.py   项目体检：缺失文件、空连续性表、小节标题序号字样
 ```
 
-位置参数是稿件路径。`--min` 与 `--max` 是小节汉字数的参考区间，脚本默认 2000 和 8000；投稿前以最新平台手册为准。每写完一个单元可跑一次，读提示，改最明显的三处。阶段 4 的机器体检同样用它。
+## 安装
+1. 把整个 `yanyan-story-craft/` 文件夹放进你的 Agent 技能目录（保持文件夹名与 SKILL.md 里的 `name` 一致）。
+2. 保证根目录有 `SKILL.md`；`agents/`、`modules/` 等子目录不含 SKILL.md，它们靠根 SKILL.md 的链接被读取。
+3. 脚本只需要 Python 3 标准库，无需安装依赖。
+4. 可选：把 `knowledge/` 的结构同步到你自己的 Obsidian 或其他 Markdown 知识库；路径由你设定，本技能不写死。
 
-## 作为技能文件夹安装
+## 快速开始（以一部现实悬疑短篇为例，内容均为示意）
+**你**：帮我写一部现实悬疑题材的盐言短篇，主题是家庭秘密和人性选择。
 
-本仓库根目录就是技能文件夹：`SKILL.md` 与 `references/`、`scripts/` 在同一层，技能名是 `yanyan-story-craft`。把这一层目录交给会读取 `SKILL.md` 的代理使用。作品自己的接单卡、大纲、正文、审稿和交付目录建在用户的项目里，不写进技能库（见 `references/project-layout.md`）。
+1. **/init**（阶段 0）：总编判形态为短篇，运行
+   `python3 scripts/yanyan_init.py ~/novels/my-story 作品名 short --mystery`
+   得到项目目录（`project.md`、`concept.md`、`continuity/` 等）。总编用 7 项格式回报：阶段、任务、执行专家、已完成、待解决、下一步、是否需要你确认。
+2. **/research → /ideas**（阶段 1）：研究只用可核实来源并标级别；给 3–5 个候选与打分、简介草案。**等你确认选题**（G1）。
+3. **/outline /characters /suspense**（阶段 2）：人物、情感曲线、反转表（每个反转有前置线索）、分节表、线索表、逻辑风险清单。**等你确认大纲**（G2）。
+4. **/sample**（阶段 3a）：写开篇小节作语感样章，记录语感参数，由独立审稿读样章。**等你确认语感**（G3）。
+5. **/write /continuity**（阶段 3b）：逐小节写，填「本节创作记录」，更新五类连续性表，出连贯性问题单（G4）。小节标题不带序号字样，文件名可以带。
+6. **/review /revise**（阶段 4）：`python3 scripts/yanyan_lint.py my-story/manuscript` 体检 → 22 条清单 → 去 AI 腔 → 另开会话做独立质量审查（十维评分、P0–P3、PASS/CONDITIONAL/REJECT）→ 最小必要修订 → 复审（G5、G6）。**等你确认完稿**。
+7. **/export**（阶段 5）：一致性核对、交付包 8 项、人工原创性与版权风险检查。需要投稿、申签或重投时，我会先发「作品、动作、字数与小节数、已知风险」给你，**等你亲口回复「同意…」**才动平台。
+8. 随时可用 `python3 scripts/yanyan_check_project.py my-story` 看缺什么。
 
-## 证据边界
+## 常用入口
+| 你想做 | 读哪里 |
+|---|---|
+| 完整写一部 | [workflows/full-creation.md](workflows/full-creation.md) |
+| 写长篇连载（申签门槛、单元闭环、记忆管理） | [workflows/long-story.md](workflows/long-story.md) |
+| 审稿、改稿、被拒后重投 | [workflows/revision.md](workflows/revision.md)、[modules/quality-review.md](modules/quality-review.md) |
+| 查平台规则与证据级别 | [references/platform-rules.md](references/platform-rules.md)、[references/evidence-boundary.md](references/evidence-boundary.md) |
+| 全部命令与角色 | [SKILL.md](SKILL.md)、[agents/README.md](agents/README.md) |
 
-盐言没有公开成文的叙事风格规范。风格细则多为作者经验帖的二手归纳，一律当「倾向」，不写成平台硬要求，也不说成「平台规定」。报告里要标明「官方」「媒体转述」「二手」或「未核实」。查不到的热度、完读率、榜单、稿费写「未找到」，不编造。分级与使用规则见 `references/evidence-boundary.md`。
+## 约定
+- 盐选称「小节」；小节 2000–8000 字（官方手册口径，投稿前以最新手册为准并记核对日期）。
+- 审稿评分（百分制、十维权重）是本技能内部约定，用于同一审稿者的版本对比；审查结论先看 P0/P1，不以分数线为准。
+- 通用技能库里不放任何具体作品名、作品号、账号或私人路径。

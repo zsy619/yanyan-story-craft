@@ -1,5 +1,70 @@
 # CHANGELOG
 
+## 2.0.0 · 2026-12-03
+全面重构，仍是单一技能（根目录唯一的 SKILL.md）；1.1.0 的全部实质内容保留，只换位置。1.1.0 快照备份在重构前保存。
+
+### 新增
+- `agents/`：13 张角色卡 E00–E12（职责、必读输入、必须输出的结构化模板、禁止事项、交接对象、对应关卡）。以分享页的 E00、E05、E11 提示词为底稿，保留总编 7 项回报格式；E12 必须与写稿者分开会话或分开 bot。
+- `modules/`：12 个模块（topic-research、story-analysis、idea-generation、outline-design、character-design、chapter-writing、suspense-design、continuity-check、literary-editing、quality-review、submission-preparation、originality-check）。以普通 .md 存放，不建嵌套 SKILL.md。
+- `templates/`：17 个模板 + `continuity/` 8 个文件（故事圣经与五类连续性表、线索表、场面类型账）。
+- `workflows/`：full-creation、short-story、long-story（申签门槛、单元闭环、记忆管理）、revision（含拒稿重投：已拒作品编辑器锁定，须新建作品）。
+- `knowledge/`：K01–K10 知识库设计；种子内容仅 K01（风格证据）、K09（审稿标准摘要）、K10（通用教训表）。
+- `scripts/yanyan_init.py`（项目脚手架，拒绝覆盖已有文件）、`scripts/yanyan_check_project.py`（缺失文件、空连续性表、小节标题序号字样）。
+- `README.md`（简体中文：简介、目录、安装、快速开始）。
+- 命令表新增 /init、/suspense、/originality、/check。
+
+### 变更
+- 根 `SKILL.md` 改为精简路由（约 90 行正文）：默认配置、阶段地图（0–5 对应分享页 8 阶段）、关卡、命令、铁律、证据边界简版、兄弟技能、文件索引。阶段细节移到 `workflows/full-creation.md`。
+- 小节正文输出格式去掉序号：小节标题不带序号字样（平台拦下过「五零一」「第二回」），「本节创作记录」放在文件末尾标记区，不进入投稿正文。
+- 项目目录改用分享页的 Novel-Project 结构（英文目录名、`versions/`）。
+- `scripts/yanyan_lint.py`：可直接读目录（如 `manuscript/`），并自动忽略「本节创作记录」区；原有检查项不变。
+- `references/share-link-notes.md` 更新采用 / 未采用表；`quality-gates.md`、`review-checklist.md`、`evidence-boundary.md`、`platform-rules.md` 链接与术语更新。
+- 质量审查规程（权重、P0–P3、结论规则、报告模板）原样迁入 `modules/quality-review.md`；术语统一为「小节」。
+
+### 仍不采用
+85 分通过线；验收 KPI 作为质量或平台事实（仅可作可选内部工程自检，见 share-link-notes）；四周落地计划与创建 12 个 bot 作为必需项；「Grok / SpaceXSI Docs / App Store」标签当盐言来源；硬编码网传字数和审核周期；第X章式序号标题。
+
+### 迁移表（旧路径 → 新路径）
+| 1.1.0 | 2.0.0 |
+|---|---|
+| `SKILL.md` 阶段 0–5 正文 | `SKILL.md`（路由）+ `workflows/full-creation.md` |
+| `SKILL.md` 阶段 3b 硬规则 | `modules/chapter-writing.md` |
+| `SKILL.md` 可选命令表 | `SKILL.md` 命令表（扩展） |
+| `SKILL.md` 铁律 1–9 | `SKILL.md` 铁律 1–11（原 9 条保留，新增小节标题与结论规则两条） |
+| `references/roles.md`：角色表 | `agents/README.md` + `agents/*.md` |
+| `references/roles.md`：总编铁律 | `agents/chief-editor.md` |
+| `references/roles.md`：独立审稿规则 | `agents/quality-reviewer.md`、`modules/quality-review.md` |
+| `references/roles.md`：连贯性问题单格式 | `agents/continuity-editor.md`、`modules/continuity-check.md` |
+| `references/roles.md`：未采用 | `agents/README.md`、`references/share-link-notes.md` |
+| `references/drafting-guide.md` 一、二、四、五、六、七、八 | `modules/chapter-writing.md` |
+| `references/drafting-guide.md` 三（语感统一）、九（去 AI 腔） | `modules/literary-editing.md`（语感统一在 chapter-writing 亦保留） |
+| `references/topic-and-outline.md`：选题卡、题材风险、简介草案 | `modules/idea-generation.md`、`templates/concept-template.md` |
+| `references/topic-and-outline.md`：大纲模板、自检、补充 | `modules/outline-design.md`、`templates/outline-template.md` |
+| `references/topic-and-outline.md`：研究的纪律 | `modules/topic-research.md` |
+| `references/submission-and-postmortem.md`：一致性清单、授权闸门、交付包、投稿前补充 | `modules/submission-preparation.md`、`templates/delivery-checklist-template.md`、`templates/authorization-log-template.md` |
+| `references/submission-and-postmortem.md`：拒稿后的流程 | `workflows/revision.md`、`templates/postmortem-template.md` |
+| `references/quality-review.md` | `modules/quality-review.md` |
+| `references/review-checklist.md`：22 条与拒稿自检 | 保留于 `references/review-checklist.md`；填写模板 `templates/style-checklist-template.md` |
+| `references/review-checklist.md`：教训表 | `knowledge/K10-lessons/lessons.md` |
+| `references/evidence-boundary.md`（风格倾向部分） | 保留；另有种子 `knowledge/K01-yanyan-style/style-evidence.md` |
+| `references/project-layout.md` | 保留并改写为 Novel-Project 目录；「本节记录」→ `templates/section-template.md` |
+| `references/platform-rules.md`、`quality-gates.md`、`share-link-notes.md` | 保留（内容更新） |
+| `scripts/yanyan_lint.py` | 保留（新增目录输入与创作记录区忽略） |
+| 项目内 `00-接单卡.md` | `project.md` |
+| 项目内 `01-选题卡.md` | `concept.md`（+ `positioning.md`） |
+| 项目内 `02-大纲/` | `outline/`（synopsis、full-outline、section-plan、unit-plan） |
+| 项目内 `03-正文/` | `manuscript/` |
+| 项目内 `04-连续性/` | `continuity/` |
+| 项目内 `05-审稿/` | `review/` |
+| 项目内 `06-版本/` | `versions/` |
+| 项目内 `07-交付包/` | `delivery/` |
+| 项目内 `授权记录.md`、`金句清单.md`、`复盘.md` | `authorization-log.md`、`golden-lines.md`、`postmortem.md` |
+
+## 1.1.0 · 2026-12-03
+- 增补独立质量审查规程 `references/quality-review.md`：审查原则（独立审稿人、不迎合、不因篇幅加分）；大纲 / 章节 / 完整作品三种对象；十个维度映射到既有 22 条风格对照；统一权重合计 100（内部约定，不是平台标准）；P0–P3 定义与盐言侧例子；问题记录须含真实原文摘录；最小必要修订；结论 PASS / CONDITIONAL / REJECT 先看 P0/P1，不以分数线为准；固定报告模板；`yanyan_lint.py` 只作证据。
+- 阶段 2/3a/4、`quality-gates.md`、`review-checklist.md`、`roles.md` 改为引用该规程；仍不采用分享页「85 分」通过线，也不承诺过稿或签约。
+- 技能描述补充「质量审查」「独立审稿」「审稿评分」「大纲审稿」等触发语。版本号以本文件为准（SKILL.md 正文无单独 version 字段）。
+
 ## 1.0.0 · 2026-12-03
 - 首版：阶段 0–5（接单判形态、选题、大纲、制作、核对、交付与投稿前闸门）；证据边界；22 条风格对照清单模板；拒稿自检与教训表；scripts/yanyan_lint.py（小节字数、对话占比、标题序号字样、碎句比）。
 - 整合外部分享页（ChatGPT 分享页，用户经浏览器取回）：单一技能内并入「帽子」角色分工（references/roles.md）、G1–G6 质量关卡（references/quality-gates.md）、项目目录与五类连续性记忆（references/project-layout.md）、独立审稿规则与 P0–P3、交付包 8 项、可选命令表、8 阶段对照；采用/未采用清单与冲突表见 references/share-link-notes.md。分享页数字标准一律标「分享页建议值，未核实」，与官方冲突以官方为准。
