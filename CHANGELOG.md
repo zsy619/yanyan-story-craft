@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2.2.0 · 2026-12-04
+
+据 2026-12-04 资料包第二轮挖掘后各专家的技能改动提案（11–18 号），落地不需老朱拍板的条目。只抽可复用的写法、清单和流程，用自己的话改写；不收录资料包原文；社区口径写「社区说法」，数字条目标「社区说法」或「未核实」；收益、全勤、签约数字一律不采用。去 AI 腔是为了好读，不是为了躲检测。需老朱定的提案、脚本改动本版均未写入。
+
+- SKILL.md 铁律加第 12 条（去 AI 腔为好读、不规避检测与安全审核）；literary-editing.md 引言同句，修订前冷读，常见问题加「我不知道的是」越界、成页符号、定型套路腔。
+- chapter-writing.md：创作要求加 6a 多折；第五节加借旁人立人、「我」不在场的戏、提示语和说话人、话里别直给；首小节写完再加问。character-design.md：对立面四句（陷害类只写加害、后果，不写手段；不写私刑）、第一人称配角、外貌一处；自检加底线、出场目的。outline-design.md：余波、反转位置与误导栏、人物表加反差与讨喜。
+- 模板：character-template 加底线、遇事先做什么、反差、讨喜还是讨厌、对立面补充；world-setting 加超常规则代价、历史古风核对项；continuity/event-timeline 加叙述顺序与时间提示；foreshadowing 加真线索 / 误导线索；character-state 加首次出场与出场目的；outline-template 反转表加两栏；delivery-checklist 与 authorization-log 加内容红线自检与擦边自查。
+- continuity-check.md 检查范围加时间提示、切换处、引用硬伤（重新编号为 1–13）；workflows/revision.md 修订循环第 1 条先对账（判断不了怎么办待老朱定）；idea-generation.md 加素材来源、金手指限制、书名简介；submission-preparation.md 加三处承诺一致、导语与简介分开、内容红线自检；originality-check.md 第 7 项扩写；review-checklist.md 第 7 行查法；pack-supplements.md 第 2 节加钩子形状、拦腰起笔、材料式、放慢与岔开。
+
 ## 2.1.1 · 2026-12-04
 
 据 🔍 审校去腔对审校与去 AI 腔改动的逐条核对（0 条 P0/P1，4 条 P2，8 条 P3）修订。去 AI 腔是为了好读，不是为了躲检测。
