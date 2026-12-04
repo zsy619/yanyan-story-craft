@@ -42,3 +42,5 @@
 - 用户点头（长篇建议大纲先给用户或编辑看，盐言的编辑在大纲阶段会跟进，来源为媒体转述）。
 
 大纲完成后停下，等用户确认才进入正文；E05 不得直接开写。必要时先按 [quality-review](quality-review.md) 对「大纲」做独立审查，结论不能代替 G2 条目。
+
+开篇类型、悬念与伏笔的资料包补充见 [pack-supplements.md](../references/pack-supplements.md) 第 2 节，不改本模块的 G2 出口和官方小节字数。

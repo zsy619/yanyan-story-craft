@@ -1,6 +1,8 @@
 # 模块：作品拆解（/analyze）
 
 > 执行角色：[E03 爆款作品拆解](../agents/story-analyst.md)　|　阶段：1　|　关卡：G1 的输入　|　产出：结构与手法条目（可写回 K02、K03）
+>
+> 步骤展开见 [book-analysis-method.md](../references/book-analysis-method.md)。只要方法，不保存、不粘贴拆文原文。
 
 ## 做什么
 1. 用户指定公开作品；只记书名与来源，**不保存正文**。

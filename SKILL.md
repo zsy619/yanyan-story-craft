@@ -9,7 +9,7 @@ description: >-
   novel-expert-team）；按平台套路写短平快爆款短篇走
   story-short-write；本技能专管盐言平台的题材、风格、规则和投稿流程，短篇与长篇连载都管。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.0.0
+# 盐言小说全流程（yanyan-story-craft）v2.1.0
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -79,11 +79,11 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 11. 审查结论由 P0/P1 决定，不由分数决定；不承诺过稿或签约。
 
 ## 证据边界（简版，完整见 [evidence-boundary](references/evidence-boundary.md)）
-- **官方一手**：作者平台手册的小节 2000–8000 字、长篇申签字数下限和完结要求；福利页的强势领域与「短阅读／品质短篇」定位；金句用于推广。平台规则见 [platform-rules](references/platform-rules.md)。
+- **官方一手**：选择篇幅界面的短篇 8 千–3 万、中篇 3 万–10 万、长篇 10 万以上；手册中的小节 2000–8000 字、中长篇仅 PC 创作、封面/创建入口/公开小节/AI 校对、中篇与长篇的申签和完结规则、金句用于推广；福利页的强势领域与「短阅读／品质短篇」定位。平台规则见 [platform-rules](references/platform-rules.md)。
 - **媒体转述**：编辑在大纲、约 30%/50%/70%、初稿节点跟进；读约 1.5 万字判断写作能力；看重人物行为逻辑与关系、流畅与节奏。
 - **二手**：第一人称、「」对话、导语、短段、对话占比、句长、常见拒稿原因、单元长度；彼此有分歧，一律当倾向。
 - **分享页建议值，未核实**：85 分、3 轮修订、验收 KPI、10 个选题；页内「Grok / SpaceXSI Docs / App Store」标签不是盐言来源。本技能的百分制与权重是内部约定，不是平台标准。采用/未采用清单见 [share-link-notes](references/share-link-notes.md)。
-- **未核实**：中篇字数上限、AI 正文政策、审核细则。**未找到**：完读率、订阅量、榜单、稿费。不硬编码网传字数与审核周期。
+- **未核实**：AI 正文政策、审核细则。**未找到**：完读率、订阅量、榜单、稿费。不硬编码网传字数与审核周期；篇幅档与申签/完结门槛以官方手册和选择篇幅界面为准，并记核对日期。
 
 ## 与同族技能的衔接
 长篇连载的账本与伏笔债务表可借 long-story-craft 的做法；去 AI 腔可借 short-story-craft 的五道门；只取步骤，不照搬其平台口径（它们自己写明盐言平台规则与投稿不归它们管）。多平台调度、合规、发布包走 novel-expert-team。
@@ -97,5 +97,5 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 | [templates/](templates/README.md) | 项目、创意、人物、大纲与分节表、小节、审稿报告、五类连续性表、修订计划、交付清单、授权记录、拒稿复盘等 |
 | [workflows/](workflows/full-creation.md) | full-creation · short-story · long-story · revision |
 | [knowledge/](knowledge/README.md) | K01–K10 知识库设计与种子 |
-| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes |
+| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04） |
 | scripts/ | `yanyan_lint.py` 稿件体检 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库） |
