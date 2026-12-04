@@ -175,4 +175,4 @@
 
 报告模板见 [templates/review-report-template.md](../templates/review-report-template.md)；存入项目 `review/review-report-*.md`（小节审查可放 `review/section-reviews/`），版本号与被审稿一致。
 
-审查节奏、注水和反转可否回溯时，可加问 [pack-supplements.md](../references/pack-supplements.md) 第 3 节，不替代十维评分与 P0/P1。去 AI 腔是为了好读，不是为了躲检测。
+审查节奏、注水和反转可否回溯时，可加问 [pack-supplements.md](../references/pack-supplements.md) 第 3 节，不替代十维评分与 P0–P3 严重度规则；注水征象按上面 P2、P3 的已有定义归级，不按命中条数另设。去 AI 腔是为了好读，不是为了躲检测。
