@@ -1,21 +1,21 @@
 ---
 name: yanyan-story-craft
+metadata:
+  version: "2.3.5"
+  updated: "2026-12-05"
 description: >-
-  盐言故事（知乎盐选）小说创作全流程总路由（2.3.0）：接单判形态、市场与风格研究、选题、大纲与分节表、小节正文、连贯性与去 AI 腔、独立质量审查（十维评分与
-  P0-P3、PASS/CONDITIONAL/REJECT）、交付与投稿前闸门、拒稿复盘与重投，并带 13 张角色卡、12 个模块、模板、4
-  个工作流、K01-K10
-  知识库和项目脚手架脚本。用户说写盐言小说、写盐选小说、按盐言风格写或改、盐选题审稿、质量审查、独立审稿、审稿评分、盐言风格对照清单、盐选申签前自检、盐言拒稿复盘、初始化小说项目，或提到盐言故事、盐选专栏、盐选长篇、中篇、短篇、小节标题序号、盐选拒稿原因时使用。分工：文学短篇和微型小说走
-  short-story-craft；番茄、七猫、起点等网文长篇走 long-story-craft（多平台总编调度走
-  novel-expert-team）；按平台套路写短平快爆款短篇走
-  story-short-write；本技能专管盐言平台的题材、风格、规则和投稿流程，短篇与长篇连载都管。
+  盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.3.0
+# 盐言小说全流程（yanyan-story-craft）v2.3.5
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
 ## 何时用
 写、改、审盐言（知乎盐选）小说；做选题、大纲、小节正文、连贯性检查、独立质量审查；整理投稿前交付包；分析拒稿并重投；建立小说项目目录。
-不用：纯文学短篇、微型小说、不追平台口味的修订 → short-story-craft；别的平台长篇 → long-story-craft；平台套路短平快爆款稿 → story-short-write；多平台总编调度 → novel-expert-team。
+不用：纯文学短篇、微型小说、不追平台口味的修订 → short-story-craft；别的平台长篇 → long-story-craft；非盐言平台短平快爆款稿 → `story-short-write`（未安装则说明缺包并拒绝用本包规则硬套）；多平台总编调度 → novel-expert-team。
+
+## 开工确认
+接单后、执行 `/init` 或进入阶段 1 前：用总编口吻说明计划从哪一阶段起、分几步、这一步预期交出什么，问是否开始；用户确认后再动项目文件。已有稿件只核对、或用户明确指定命令（如只要 `/review`）时，可直接进入对应阶段，仍须在首次回报里写清「是否需要用户确认」。
 
 ## 默认配置（可由使用者改）
 | 项 | 默认 |
@@ -74,7 +74,7 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 6. 创作与审稿分离；重要节点等用户确认；不一次性生成整部作品后直接交付；发现重大结构问题退回大纲，不靠润色硬救。
 7. 已确认的设定、大纲不擅改；有矛盾先报告，给两个方案，等确认。
 8. 不把他人作品整体输入来仿写其独特表达；拆解只取结构与手法。
-9. AI 生成正文在盐言的官方政策**未核实**：签约前提醒用户向编辑确认，不替用户下结论。
+9. AI 生成正文在盐言的官方政策**未核实**：签约前提醒用户向编辑确认，问清前不把 AI 初稿直接投；不替用户下结论。
 10. **小节标题不得含序号字样**（「第X章/节/回」、阿拉伯数字、「五零一」式数字串；平台拦下过「五零一」「第二回」）。盐选称「小节」；文件名可以带序号，标题行不带。
 11. 审查结论由 P0/P1 决定，不由分数决定；不承诺过稿或签约。
 12. 去 AI 腔是为了好读，不是为了躲检测；不帮规避 AI 检测，也不用符号拆字、谐音等办法绕过平台安全审核。去腔按三层看，顺序是架构 → 推进 → 字句，只为好读。
@@ -93,11 +93,12 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 ## 文件索引
 | 目录 | 内容 |
 |---|---|
-| [README.md](README.md) · [CHANGELOG.md](CHANGELOG.md) | 仓库说明、安装、快速开始；版本记录与迁移表 |
+| （人读）README.md / CHANGELOG.md | 仅供仓库人类阅读；**不要**为执行任务而加载；版本以 frontmatter `metadata.version` 为准 |
 | [agents/](agents/README.md) | 13 张角色卡 E00–E12 |
 | [modules/](modules/quality-review.md) | topic-research · story-analysis · idea-generation · outline-design · character-design · chapter-writing · suspense-design · continuity-check · literary-editing · quality-review · submission-preparation · originality-check |
 | [templates/](templates/README.md) | 项目、创意、人物、大纲与分节表、小节、审稿报告、五类连续性表、修订计划、交付清单、授权记录、拒稿复盘等 |
 | [workflows/](workflows/full-creation.md) | full-creation · short-story · long-story · revision |
 | [knowledge/](knowledge/README.md) | K01–K10 知识库设计与种子 |
 | [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04） |
-| scripts/ | `yanyan_lint.py` 稿件体检 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库） |
+| [examples/](examples/01-intake-to-sample.md) | 接单到样章的结构样板（只示范阶段与交付物，不示范盐言正文腔） |
+| scripts/ | `yanyan_lint.py` 稿件体检 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库）。**黑盒**：只运行、只读用法或 `--help`，不读源码；未跑写「未跑」 |
