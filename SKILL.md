@@ -1,12 +1,12 @@
 ---
 name: yanyan-story-craft
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
   updated: "2026-12-20"
 description: >-
   盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.4.0
+# 盐言小说全流程（yanyan-story-craft）v2.5.0
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -99,6 +99,10 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 | [templates/](templates/README.md) | 项目、创意、人物、大纲与分节表、小节、审稿报告、五类连续性表、修订计划、交付清单、授权记录、拒稿复盘等 |
 | [workflows/](workflows/full-creation.md) | full-creation · short-story · long-story · revision |
 | [knowledge/](knowledge/README.md) | K01–K10 知识库设计与种子 |
-| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20） |
+| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20）· deai-checkup-and-voice（先体检后改写、50 分去 AI 味评分卡、声线保真，2026-12-20） |
 | [examples/](examples/01-intake-to-sample.md) | 接单到样章的结构样板（只示范阶段与交付物，不示范盐言正文腔） |
 | scripts/ | `yanyan_lint.py` 稿件体检（含 35%–42% 试读卡点与去 AI 味红线）· `yanyan_anti_dup.py` 跨作品 0 命中防洗稿 · `yanyan_export_clean.py` 无编号小节与纯文本粘贴版导出 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库）。**黑盒**：只运行、只读用法或 `--help`，不读源码；未跑写「未跑」 |
+
+### 新增：去 AI 味先体检后改写与 50 分评分卡（v2.5.0）
+- 阶段 4 修订与 `/revise` 去 AI 腔前，先跑 `python3 scripts/yanyan_lint.py <稿件或manuscript目录> --deai50-only` 出改前体检；改后用 `--voice-ref <改前稿>` 复测声线。规则见 [deai-checkup-and-voice](references/deai-checkup-and-voice.md)。
+- 铁律 11 不变：审查结论仍由 P0/P1 决定，50 分评分卡只作去 AI 味的量化线索，不是通过线。
