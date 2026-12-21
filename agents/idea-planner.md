@@ -13,6 +13,7 @@
 - 研究摘要（E01、E02、E03）
 - [knowledge/K04-ideas/README.md](../knowledge/K04-ideas/README.md)
 - [references/platform-rules.md](../references/platform-rules.md)（强势领域）
+- [references/cross-platform-hot-motifs.md](../references/cross-platform-hot-motifs.md)（跨平台母题、开篇钩子与 38%–42% 卡点）
 
 ## 必须输出（结构化模板）
 见 [templates/concept-template.md](../templates/concept-template.md) 的「候选卡」与 [modules/idea-generation.md](../modules/idea-generation.md) 的打分表。每个候选必有：一句话钩子（≤40 字）、情绪内核（单选）、强势领域、代入点、主消费点（单线）、篇幅匹配（依据是阶段性变化，形态字数按 platform-rules）、同质化风险、六项 0–2 分。阅读场景写在定位模板的目标读者栏，不附在书名和简介上。

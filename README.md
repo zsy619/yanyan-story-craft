@@ -1,10 +1,10 @@
-# yanyan-story-craft · 盐言小说全流程技能（v2.3.1）
+# yanyan-story-craft · 盐言小说全流程技能（v2.6.0）
 
 面向盐言故事（知乎盐选）的小说创作技能：从接单判形态、市场与风格研究、选题、大纲与分节表、小节正文，到连贯性检查、去 AI 腔、独立质量审查、交付包与投稿前闸门、拒稿复盘与重投。整套是**一个技能**：根目录只有一个 `SKILL.md`（总路由），其余都是它链接的普通 Markdown 与脚本。
 
 ## 它不是什么
 - 不是「输入提示词、生成小说」的一次性生成器：按阶段走，有关卡，有创作记忆，创作与审稿分离。
-- 不保证过稿或签约；不提供热度、完读率、榜单、稿费数字（查不到就写「未找到」）。
+- 不保证过稿或签约；不编造热度、完读率、稿费或未公开阅读量（查不到就写「未找到」）。公开榜单只记页面实际展示的排名或指标，口径见 [cross-platform-hot-motifs](references/cross-platform-hot-motifs.md)。
 - 不替你发布、申请签约、重投：这些动作必须你亲口授权；遇到实名、付款、扫码、验证码就停手。
 - 盐言没有官方成文的叙事风格规范，风格建议一律标来源级别，只当「倾向」。
 
@@ -19,7 +19,7 @@ yanyan-story-craft/
 ├── templates/                项目、创意、人物、大纲、分节表、小节、审稿报告、修订计划、交付清单、授权记录、拒稿复盘 + continuity/ 连续性表
 ├── workflows/                full-creation · short-story · long-story · revision
 ├── knowledge/                K01–K10 知识库设计（K01、K09、K10 有种子内容）
-├── references/               platform-rules · evidence-boundary · review-checklist · quality-gates · project-layout · share-link-notes
+├── references/               platform-rules · evidence-boundary · review-checklist · quality-gates · project-layout · share-link-notes · cross-platform-hot-motifs
 └── scripts/
     ├── yanyan_lint.py            稿件体检：小节字数、对话占比、标题序号字样、碎句比
     ├── yanyan_init.py            生成新项目目录（不覆盖已有文件）
@@ -53,6 +53,7 @@ yanyan-story-craft/
 | 写长篇连载（申签门槛、单元闭环、记忆管理） | [workflows/long-story.md](workflows/long-story.md) |
 | 审稿、改稿、被拒后重投 | [workflows/revision.md](workflows/revision.md)、[modules/quality-review.md](modules/quality-review.md) |
 | 查平台规则与证据级别 | [references/platform-rules.md](references/platform-rules.md)、[references/evidence-boundary.md](references/evidence-boundary.md) |
+| 对照跨平台热门母题做盐言选题与卡点 | [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md) |
 | 全部命令与角色 | [SKILL.md](SKILL.md)、[agents/README.md](agents/README.md) |
 
 ## 约定

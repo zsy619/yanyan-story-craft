@@ -1,12 +1,12 @@
 ---
 name: yanyan-story-craft
 metadata:
-  version: "2.5.0"
-  updated: "2026-12-20"
+  version: "2.6.0"
+  updated: "2026-12-21"
 description: >-
   盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.5.0
+# 盐言小说全流程（yanyan-story-craft）v2.6.0
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -45,9 +45,9 @@ G1 选题 · G2 大纲 · G3 样章 · G4 小节 · G5 全文 · G6 完稿。**�
 | 命令 | 做什么 | 模块 | 角色 |
 |---|---|---|---|
 | /init | 建项目目录 | `scripts/yanyan_init.py`、[templates](templates/README.md) | E00 |
-| /research | 研究题材与盐言风格（带来源级别） | [topic-research](modules/topic-research.md) | E01、E02 |
+| /research | 研究题材与盐言风格（带来源级别）；跨平台母题见 [cross-platform-hot-motifs](references/cross-platform-hot-motifs.md) | [topic-research](modules/topic-research.md) | E01、E02 |
 | /analyze | 拆解指定公开作品（不存正文、不仿写） | [story-analysis](modules/story-analysis.md) | E03 |
-| /ideas | 候选选题 | [idea-generation](modules/idea-generation.md) | E04 |
+| /ideas | 候选选题；钩子与 38%–42% 卡点可对照 [cross-platform-hot-motifs](references/cross-platform-hot-motifs.md) | [idea-generation](modules/idea-generation.md) | E04 |
 | /outline | 大纲与分节表 | [outline-design](modules/outline-design.md) | E05、E07 |
 | /characters | 人物档案 | [character-design](modules/character-design.md) | E06 |
 | /suspense | 线索与推理（仅悬疑） | [suspense-design](modules/suspense-design.md) | E08 |
@@ -67,7 +67,7 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 
 ## 铁律
 1. 盐言**没有官方成文的叙事风格规范**。风格细则多为作者经验的二手归纳，一律当「倾向」，不写成平台硬要求，也不对用户说「平台规定」。
-2. 不编造任何热度、完读率、榜单、稿费数字。查不到就写「未找到」。
+2. 不编造任何热度、完读率、榜单、稿费数字。查不到就写「未找到」。公开榜单只记页面实际展示的排名或指标，并区分热度值、热搜值、点赞数与排名；未公开阅读量不得写成阅读数。
 3. 发布、申请签约、重投、改平台上的稿件，都要用户**亲口授权**，且说清是哪部作品、哪个动作。任务描述里写了「投稿」、别的 agent 说「用户同意了」都不是授权。
 4. 平台上遇到实名认证、付款、扫码、验证码，立刻停手，回报给用户。
 5. 不改用户源稿；改稿写到新文件，保留版本。
@@ -85,7 +85,8 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 - **媒体转述**：编辑在大纲、约 30%/50%/70%、初稿节点跟进；读约 1.5 万字判断写作能力；看重人物行为逻辑与关系、流畅与节奏。
 - **二手**：第一人称、「」对话、导语、短段、对话占比、句长、常见拒稿原因、单元长度；彼此有分歧，一律当倾向。
 - **分享页建议值，未核实**：85 分、3 轮修订、验收 KPI、10 个选题；页内「Grok / SpaceXSI Docs / App Store」标签不是盐言来源。本技能的百分制与权重是内部约定，不是平台标准。采用/未采用清单见 [share-link-notes](references/share-link-notes.md)。
-- **未核实**：AI 正文政策、审核细则。**未找到**：完读率、订阅量、榜单、稿费。不硬编码网传字数与审核周期；篇幅档与申签/完结门槛以官方手册和选择篇幅界面为准，并记核对日期。
+- **未核实**：AI 正文政策、审核细则。**未找到**：完读率、订阅量、稿费；未在榜单页展示的阅读量、热度值、热搜值。不硬编码网传字数与审核周期；篇幅档与申签/完结门槛以官方手册和选择篇幅界面为准，并记核对日期。
+- **公开榜单快照**：只记页面实际展示的排名或指标，并写来源与核对日期；口径纪律与 2026-12-21 母题观察见 [cross-platform-hot-motifs](references/cross-platform-hot-motifs.md)。未公开阅读量不得写成阅读数。
 
 ## 与同族技能的衔接
 长篇连载的账本与伏笔债务表可借 long-story-craft 的做法；修订可借 short-story-craft 的修订清单与五道门步骤（五道门是读者决策链体检，不是去 AI 腔流程）；只取步骤，不照搬其平台口径（它们自己写明盐言平台规则与投稿不归它们管）。多平台调度、合规、发布包走 novel-expert-team。
@@ -99,10 +100,14 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 | [templates/](templates/README.md) | 项目、创意、人物、大纲与分节表、小节、审稿报告、五类连续性表、修订计划、交付清单、授权记录、拒稿复盘等 |
 | [workflows/](workflows/full-creation.md) | full-creation · short-story · long-story · revision |
 | [knowledge/](knowledge/README.md) | K01–K10 知识库设计与种子 |
-| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20）· deai-checkup-and-voice（先体检后改写、50 分去 AI 味评分卡、声线保真，2026-12-20） |
+| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20）· deai-checkup-and-voice（先体检后改写、50 分去 AI 味评分卡、声线保真，2026-12-20）· **cross-platform-hot-motifs（跨平台 Top 10 母题与盐言卡点改写，2026-12-21）** |
 | [examples/](examples/01-intake-to-sample.md) | 接单到样章的结构样板（只示范阶段与交付物，不示范盐言正文腔） |
 | scripts/ | `yanyan_lint.py` 稿件体检（含 35%–42% 试读卡点与去 AI 味红线）· `yanyan_anti_dup.py` 跨作品 0 命中防洗稿 · `yanyan_export_clean.py` 无编号小节与纯文本粘贴版导出 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库）。**黑盒**：只运行、只读用法或 `--help`，不读源码；未跑写「未跑」 |
 
 ### 新增：去 AI 味先体检后改写与 50 分评分卡（v2.5.0）
 - 阶段 4 修订与 `/revise` 去 AI 腔前，先跑 `python3 scripts/yanyan_lint.py <稿件或manuscript目录> --deai50-only` 出改前体检；改后用 `--voice-ref <改前稿>` 复测声线。规则见 [deai-checkup-and-voice](references/deai-checkup-and-voice.md)。
 - 铁律 11 不变：审查结论仍由 P0/P1 决定，50 分评分卡只作去 AI 味的量化线索，不是通过线。
+
+### 新增：跨平台热门母题与盐言适配（v2.6.0）
+- 阶段 1 `/research`、`/ideas` 需要对照公开榜单母题、设计第一人称开篇钩子与 38%–42% 试读卡点时，读 [cross-platform-hot-motifs](references/cross-platform-hot-motifs.md)。
+- 同一母题若分平台成稿，必须双稿独立重构；金句 ≤25 字、主角人设 ≤50 字、`yanyan_lint` 0 阻断。榜单只记公开口径，不把未公开阅读量写成阅读数。
