@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2.6.0 · 2026-12-21
+- 新增 `references/cross-platform-hot-motifs.md`：沉淀 2026-12-21 北京时间公开榜单上的跨平台短篇生态对比、Top 10 母题的盐言第一人称钩子与 38%–42% 卡点法则、双稿独立重构与防撞名铁律，以及热度值/热搜值/点赞数/排名的口径纪律。不收录上榜作品正文，不把未公开阅读量写成阅读数。
+- 更新 `SKILL.md` 至 v2.6.0（标题、证据边界简版、文件索引、选题入口）；同步 `references/evidence-boundary.md`、`modules/topic-research.md`、`modules/idea-generation.md`、`agents/market-researcher.md`、`agents/idea-planner.md`、`agents/chief-editor.md`、`knowledge/K04-ideas/README.md`、`README.md`。
+- 未改脚本。`yanyan_lint.py` 默认卡点窗口仍为 35%–42%；按本指南交稿时显式使用 `--paywall-min 38 --paywall-max 42`。
+
 ## 2.5.0 · 2026-12-20
 - 升级 `scripts/yanyan_lint.py`：新增 50 分去 AI 味评分卡、声线锚点、`--voice-ref` 声线保真对比、中文 AI 套话/翻译腔与公文、互联网黑话明细（并入 `ai_redline`）、`--deai50-only`；`--json` 新增 `deai50` 字段；既有参数与表格输出保持兼容。
 - 新增 `references/deai-checkup-and-voice.md`：先体检后改写、声线锚点锁定、50 分评分卡、定向重写闭环与盐言阶段 4 落地顺序。
