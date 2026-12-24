@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.8.0 · 2026-12-24
+- 新增 Story IR：`scripts/story_ir_schema.json`、`scripts/validate_story_ir.py`、`references/story-ir-spec.md`、`assets/story-ir-template.json`（与 short-story-craft 同一套引擎，本包内自带，不依赖外部路径）。
+- 新增 `scripts/unified_story_linter.py`：盐言带序号小节标题 blocking；校准后的后台付费点仿真（非空白字符口径，A 组 5 篇仿真显示值与后台 5/5 一致）；标题—核心道具、结局情绪契约、伏笔回收、卡点张力叙事门禁；定点返工定位。既有 `yanyan_lint.py` 未改。
+- 新增 `scripts/compile_context.py` 与 `references/stage-context-map.json` / `.md`：六阶段最小上下文路由。
+- 新增 `scripts/compile_platform_brief.py` 与 `references/single-source-multi-platform.md`：同一份 IR 生成番茄、盐言、文学短篇任务单。
+- `SKILL.md` 升至 2.8.0，文末新增接入小节。铁律、投稿授权闸门与既有脚本不变。
+
 ## 2.7.0 · 2026-12-24
 - 据 2026-12-24 头条/番茄 A 组 5 篇盐言版重构与草稿箱入库实操，新增 `references/cross-platform-to-yanyan-rebuild.md`：跨平台母题转盐言版的视角、导语、无序号小节标题与第 3 小节末 38%–42% 付费点；草稿入库与发布前门禁（月度额度前置核查与只存草稿闸门、字数三口径、粘贴版去首行重复标题、平台付费点显示偏低 1–2%、题材标签上限 2 个、封面 600×800 3:4 无文字与横竖双预览）。
 - `SKILL.md` 文件索引补本次新增文件；`references/submission-ops-and-anti-dup.md` 草稿箱流程补入口。版本升至 2.7.0，`updated` 改为 2026-12-24，其余 frontmatter 键保留。未改脚本。

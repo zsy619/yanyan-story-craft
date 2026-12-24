@@ -1,0 +1,43 @@
+{
+  "skill": "yanyan-story-craft",
+  "version": "2.8.0",
+  "note": "按写作阶段的最小上下文路由表。compile_context.py 读取本表。条目 'file#小节前缀' 只取该小节。",
+  "stages": {
+    "ideation": [
+      "SKILL.md#何时用",
+      "SKILL.md#开工确认",
+      "SKILL.md#默认配置",
+      "modules/topic-research.md",
+      "modules/idea-generation.md",
+      "references/cross-platform-hot-motifs.md#2. Top 10 母题及盐言重构法则"
+    ],
+    "outline_ir": [
+      "modules/outline-design.md",
+      "modules/character-design.md",
+      "modules/suspense-design.md",
+      "references/story-ir-spec.md",
+      "references/cross-platform-hot-motifs.md#4. 选题与卡点落地清单"
+    ],
+    "draft_beat": [
+      "modules/chapter-writing.md",
+      "workflows/short-story.md"
+    ],
+    "lint_repair": [
+      "modules/continuity-check.md",
+      "modules/literary-editing.md",
+      "modules/quality-review.md#严重程度 P0–P3",
+      "references/quality-gates.md",
+      "references/deai-checkup-and-voice.md",
+      "references/review-checklist.md#常见拒稿原因自检"
+    ],
+    "platform_compile": [
+      "references/single-source-multi-platform.md",
+      "references/cross-platform-to-yanyan-rebuild.md",
+      "references/submission-ops-and-anti-dup.md#二、35%–42% 黄金试读付费卡点精确计算"
+    ],
+    "export": [
+      "modules/submission-preparation.md",
+      "references/submission-ops-and-anti-dup.md#四、盐言作者后台实操避坑"
+    ]
+  }
+}
