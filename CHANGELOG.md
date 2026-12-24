@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2.7.0 · 2026-12-24
+- 据 2026-12-24 头条/番茄 A 组 5 篇盐言版重构与草稿箱入库实操，新增 `references/cross-platform-to-yanyan-rebuild.md`：跨平台母题转盐言版的视角、导语、无序号小节标题与第 3 小节末 38%–42% 付费点；草稿入库与发布前门禁（月度额度前置核查与只存草稿闸门、字数三口径、粘贴版去首行重复标题、平台付费点显示偏低 1–2%、题材标签上限 2 个、封面 600×800 3:4 无文字与横竖双预览）。
+- `SKILL.md` 文件索引补本次新增文件；`references/submission-ops-and-anti-dup.md` 草稿箱流程补入口。版本升至 2.7.0，`updated` 改为 2026-12-24，其余 frontmatter 键保留。未改脚本。
+
 ## 2.6.0 · 2026-12-21
 - 新增 `references/cross-platform-hot-motifs.md`：沉淀 2026-12-21 北京时间公开榜单上的跨平台短篇生态对比、Top 10 母题的盐言第一人称钩子与 38%–42% 卡点法则、双稿独立重构与防撞名铁律，以及热度值/热搜值/点赞数/排名的口径纪律。不收录上榜作品正文，不把未公开阅读量写成阅读数。
 - 更新 `SKILL.md` 至 v2.6.0（标题、证据边界简版、文件索引、选题入口）；同步 `references/evidence-boundary.md`、`modules/topic-research.md`、`modules/idea-generation.md`、`agents/market-researcher.md`、`agents/idea-planner.md`、`agents/chief-editor.md`、`knowledge/K04-ideas/README.md`、`README.md`。
