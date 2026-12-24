@@ -1,12 +1,12 @@
 ---
 name: yanyan-story-craft
 metadata:
-  version: "2.7.0"
+  version: "2.8.0"
   updated: "2026-12-24"
 description: >-
   盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.7.0
+# 盐言小说全流程（yanyan-story-craft）v2.8.0
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -115,3 +115,9 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 ### 新增：跨平台母题转盐言版与草稿入库门禁（v2.7.0）
 - 把头条/番茄母题或番茄版原创稿重构为盐言版（第一人称、导语、无序号小节标题、第 3 小节末 38%–42% 付费点），或成稿要存入盐言草稿箱、发布前核对时，读 [cross-platform-to-yanyan-rebuild](references/cross-platform-to-yanyan-rebuild.md)。
 - 入库只存草稿；投稿与申请签约仍须用户亲口授权（铁律 3）。
+
+### 新增：Story IR、统一叙事门禁与单源多平台（v2.8.0）
+- 阶段 2 大纲：按 [story-ir-spec](references/story-ir-spec.md) 写 Story IR（模板 `assets/story-ir-template.json`），`python3 scripts/validate_story_ir.py story_ir.json` 通过后再写。
+- 阶段 3–4：`python3 scripts/unified_story_linter.py <稿件> --platform yanyan --ir story_ir.json`。检查带序号小节标题（blocking）、校准后的后台付费点仿真（非空白字符口径）、标题—核心道具、结局情绪契约、伏笔回收与卡点张力；按告警 location 定点重写对应小节。`yanyan_lint.py` 的汉字口径付费点仍可参考，后台显示以校准仿真为准。
+- 按阶段加载：`python3 scripts/compile_context.py --stage <阶段>`（路由表 `references/stage-context-map.json`）。
+- 同一母题要出多平台版本时：`python3 scripts/compile_platform_brief.py story_ir.json --out <目录>`，见 [single-source-multi-platform](references/single-source-multi-platform.md)。投稿与申签仍须用户亲口授权（铁律 3）。
