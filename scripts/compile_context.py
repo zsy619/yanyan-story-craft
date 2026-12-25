@@ -3,8 +3,8 @@
 """Context Compiler —— 按写作阶段输出最小必需上下文清单与字符数（只读，只用 Python 标准库）。
 
 用法:
-  python3 compile_context.py --stage ideation|outline_ir|draft_beat|lint_repair|platform_compile|export [--list]
-  python3 compile_context.py --all [--json] [--bundle 输出目录]
+  python3 compile_context.py --stage ideation|outline_ir|draft_beat|lint_repair|platform_compile|export [--list] [--summary]
+  python3 compile_context.py --all [--json] [--bundle 输出目录] [--summary]
 
 路由表: references/stage-context-map.json（人读版 references/stage-context-map.md）。
 条目写法:
@@ -96,6 +96,7 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--list", action="store_true", help="只列清单")
+    ap.add_argument("--summary", action="store_true", help="只打印阶段汇总，不列文件")
     ap.add_argument("--bundle", help="把该阶段上下文拼成一个文件写入此目录（不改技能文件）")
     a = ap.parse_args()
     if not MAP.exists():
@@ -130,8 +131,9 @@ def main():
         print(f"{cfg.get('skill')} 全量基线：{len(base_files)} 个 .md，{base_chars} 字符")
         for r in reports:
             print(f"[{r['stage']}] {r['chars']} 字符，占全量 {r['ratio_vs_baseline']*100:.1f}%，下降 {r['reduction_pct']}%")
-            for it in r["items"]:
-                print(f"    - {it['entry']}  ({it['chars']})")
+            if not a.summary:
+                for it in r["items"]:
+                    print(f"    - {it['entry']}  ({it['chars']})")
             for m in r["missing"]:
                 print(f"    ! 缺失 {m}")
     return 1 if any(r["missing"] for r in reports) else 0
