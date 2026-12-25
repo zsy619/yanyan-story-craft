@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.9.0 · 2026-12-25
+- 新增 `references/yanyan-vs-fanqie-quality-checklist.md`：盐言与番茄的实测形态对照、平台差异、盐言写前/写中/审稿清单。
+- `scripts/unified_story_linter.py` 与 short-story-craft 同步新增 Layer C 质量诊断（全部 warn，不计入 score）；JSON 新增 `details.quality` 与 `quality_warn_count`。
+- `references/stage-context-map.json` / `.md`：新清单只在 lint_repair 与 platform_compile 阶段加载。
+- `SKILL.md` 升至 2.9.0，文末新增说明。铁律、投稿授权闸门与既有脚本不变。
+
 ## 2.8.0 · 2026-12-24
 - 新增 Story IR：`scripts/story_ir_schema.json`、`scripts/validate_story_ir.py`、`references/story-ir-spec.md`、`assets/story-ir-template.json`（与 short-story-craft 同一套引擎，本包内自带，不依赖外部路径）。
 - 新增 `scripts/unified_story_linter.py`：盐言带序号小节标题 blocking；校准后的后台付费点仿真（非空白字符口径，A 组 5 篇仿真显示值与后台 5/5 一致）；标题—核心道具、结局情绪契约、伏笔回收、卡点张力叙事门禁；定点返工定位。既有 `yanyan_lint.py` 未改。

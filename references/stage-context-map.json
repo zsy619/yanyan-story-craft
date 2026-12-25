@@ -1,6 +1,6 @@
 {
   "skill": "yanyan-story-craft",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "note": "按写作阶段的最小上下文路由表。compile_context.py 读取本表。条目 'file#小节前缀' 只取该小节。",
   "stages": {
     "ideation": [
@@ -28,12 +28,14 @@
       "modules/quality-review.md#严重程度 P0–P3",
       "references/quality-gates.md",
       "references/deai-checkup-and-voice.md",
-      "references/review-checklist.md#常见拒稿原因自检"
+      "references/review-checklist.md#常见拒稿原因自检",
+      "references/yanyan-vs-fanqie-quality-checklist.md"
     ],
     "platform_compile": [
       "references/single-source-multi-platform.md",
       "references/cross-platform-to-yanyan-rebuild.md",
-      "references/submission-ops-and-anti-dup.md#二、35%–42% 黄金试读付费卡点精确计算"
+      "references/submission-ops-and-anti-dup.md#二、35%–42% 黄金试读付费卡点精确计算",
+      "references/yanyan-vs-fanqie-quality-checklist.md"
     ],
     "export": [
       "modules/submission-preparation.md",
