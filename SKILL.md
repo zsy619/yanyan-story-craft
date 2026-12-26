@@ -1,12 +1,12 @@
 ---
 name: yanyan-story-craft
 metadata:
-  version: "2.9.0"
-  updated: "2026-12-25"
+  version: "2.9.1"
+  updated: "2026-12-26"
 description: >-
   盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.9.0
+# 盐言小说全流程（yanyan-story-craft）v2.9.1
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -100,7 +100,7 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 | [templates/](templates/README.md) | 项目、创意、人物、大纲与分节表、小节、审稿报告、五类连续性表、修订计划、交付清单、授权记录、拒稿复盘等 |
 | [workflows/](workflows/full-creation.md) | full-creation · short-story · long-story · revision |
 | [knowledge/](knowledge/README.md) | K01–K10 知识库设计与种子 |
-| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20）· deai-checkup-and-voice（先体检后改写、50 分去 AI 味评分卡、声线保真，2026-12-20）· cross-platform-to-yanyan-rebuild（跨平台母题转盐言版重构、草稿入库门禁，2026-12-24）· story-ir-spec / stage-context-map / single-source-multi-platform（Story IR、阶段路由、单源多平台，2026-12-24）· yanyan-vs-fanqie-quality-checklist（盐言与番茄质量对照、Layer C 质量诊断，2026-12-25）· **cross-platform-hot-motifs（跨平台 Top 10 母题与盐言卡点改写，2026-12-21）** |
+| [references/](references/platform-rules.md) | platform-rules · evidence-boundary · review-checklist（22 条 + 拒稿自检）· quality-gates · project-layout · share-link-notes · book-analysis-method（拆书方法）· pack-supplements（资料包增补，2026-12-04）· submission-ops-and-anti-dup（防洗稿/35–42%卡点/E12红线/后台避坑，2026-12-20）· deai-checkup-and-voice（先体检后改写、50 分去 AI 味评分卡、声线保真，2026-12-20）· cross-platform-to-yanyan-rebuild（跨平台母题转盐言版重构、草稿入库门禁，2026-12-24）· story-ir-spec / stage-context-map / single-source-multi-platform（Story IR、阶段路由、单源多平台，2026-12-24）· yanyan-vs-fanqie-quality-checklist（盐言与番茄质量对照、Layer C 质量诊断，2026-12-25）· december-2026-review-lessons（12 月复盘教训：盐言拒因自检、证据分级、审核台账、读者数据口径，2026-12-26）· **cross-platform-hot-motifs（跨平台 Top 10 母题与盐言卡点改写，2026-12-21）** |
 | [examples/](examples/01-intake-to-sample.md) | 接单到样章的结构样板（只示范阶段与交付物，不示范盐言正文腔） |
 | scripts/ | `yanyan_lint.py` 稿件体检（含 35%–42% 试读卡点与去 AI 味红线）· `yanyan_anti_dup.py` 跨作品 0 命中防洗稿 · `yanyan_export_clean.py` 无编号小节与纯文本粘贴版导出 · `yanyan_init.py` 项目脚手架 · `yanyan_check_project.py` 项目体检（均只用 Python3 标准库）。**黑盒**：只运行、只读用法或 `--help`，不读源码；未跑写「未跑」 |
 
@@ -126,3 +126,6 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 - `unified_story_linter.py` 新增 Layer C 质量诊断（`QUALITY_*`）：段长 CV 塌陷、长句偏多、成语与 AI 套话偏高、直角引号、末段旁白议论、30% 处提前揭底；番茄平台另查偏短且带序号小标题。全部 warn，不计入 score，不改变盐言带序号小节标题的 blocking 规则。
 - 盐言成稿自检或番茄稿改盐言版时，读 [yanyan-vs-fanqie-quality-checklist](references/yanyan-vs-fanqie-quality-checklist.md)。该清单只在 lint_repair 与 platform_compile 阶段加载。
 - 2026-12-25 番茄同批对照中，过审稿与秒拒稿的文体指标几乎相同；质量诊断只提示风险，不作拒稿结论。
+
+### 新增：12 月复盘教训（v2.9.1）
+- 盐言拒稿复盘、月度复盘、整理读者数据或关注数据时，读 [december-2026-review-lessons](references/december-2026-review-lessons.md)。其中收录 12 月盐言三篇拒因原文，并要求缺失数据写「未取得」。该文件只在 lint_repair 与 platform_compile 阶段加载。

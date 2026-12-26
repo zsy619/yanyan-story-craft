@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.9.1 · 2026-12-26
+- 据 2026-12 月小说复盘，新增 `references/december-2026-review-lessons.md`：12 月盐言三篇拒因原文与对应自检方向、证据分级、审核结果台账、读者数据与关注口径、结论写法。
+- `references/stage-context-map.json` / `.md`：新文件挂到 lint_repair 与 platform_compile。`SKILL.md` 文件索引与新增小节加入口，版本升至 2.9.1。
+- 复盘笔记全文存入 `knowledge/K10-lessons/december_2026_novel_retrospective.md`。
+- 未改脚本；Layer C 质量诊断保持 warn-only。
+
 ## 2.9.0 · 2026-12-25
 - 新增 `references/yanyan-vs-fanqie-quality-checklist.md`：盐言与番茄的实测形态对照、平台差异、盐言写前/写中/审稿清单。
 - `scripts/unified_story_linter.py` 与 short-story-craft 同步新增 Layer C 质量诊断（全部 warn，不计入 score）；JSON 新增 `details.quality` 与 `quality_warn_count`。
