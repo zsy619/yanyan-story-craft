@@ -21,3 +21,7 @@
 ## 12 月复盘教训的加载阶段（2.9.1）
 
 - `references/december-2026-review-lessons.md` 只在 lint_repair 和 platform_compile 两个阶段加载。
+
+## oh-story 盐言方法补充的加载阶段（2.10.0）
+
+- `references/oh-story-craft-supplement.md` 在 draft_beat（按小节写正文）和 lint_repair（修订与审稿）两个阶段加载。

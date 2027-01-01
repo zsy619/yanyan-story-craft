@@ -60,3 +60,5 @@ yanyan-story-craft/
 - 盐选称「小节」；小节 2000–8000 字（官方手册口径，投稿前以最新手册为准并记核对日期）。外部「知乎短篇」3k–15k 字数带与官方篇幅档冲突，不采用，只认 [platform-rules](references/platform-rules.md)。
 - 审稿评分（百分制、十维权重）是本技能内部约定，用于同一审稿者的版本对比；审查结论先看 P0/P1，不以分数线为准。
 - 通用技能库里不放任何具体作品名、作品号、账号或私人路径。
+
+2027-01-01 升级至 2.10.0：据 oh-story 萃取，新增 [references/oh-story-craft-supplement.md](references/oh-story-craft-supplement.md)（导语续接、卡点前留底牌、重头戏四拍、结尾收法、审稿补三问等）；详见 [CHANGELOG.md](CHANGELOG.md)。

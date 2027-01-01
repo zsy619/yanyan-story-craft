@@ -1,12 +1,12 @@
 ---
 name: yanyan-story-craft
 metadata:
-  version: "2.9.1"
-  updated: "2026-12-26"
+  version: "2.10.0"
+  updated: "2027-01-01"
 description: >-
   盐言（知乎盐选）全流程总路由：选题、大纲、小节、连贯性、独立审稿、交付与投稿闸门；含角色卡与脚手架。用户说写改盐言/盐选、审稿、申签自检、拒稿复盘或建项目时使用。文学短篇走short-story-craft；其他平台长篇走long-story-craft；非盐言短平快有story-short-write则改走，未装则拒用本包硬套。
 ---
-# 盐言小说全流程（yanyan-story-craft）v2.9.1
+# 盐言小说全流程（yanyan-story-craft）v2.10.0
 
 这是总路由：先判断用户在哪个阶段、要哪个动作，再读对应的模块、角色卡或工作流，**不要一次全读**。所有子文件都是普通 .md，不是子技能；本目录里只有这一个 SKILL.md。
 
@@ -129,3 +129,7 @@ E00 [总编](agents/chief-editor.md) · E01 [市场研究](agents/market-researc
 
 ### 新增：12 月复盘教训（v2.9.1）
 - 盐言拒稿复盘、月度复盘、整理读者数据或关注数据时，读 [december-2026-review-lessons](references/december-2026-review-lessons.md)。其中收录 12 月盐言三篇拒因原文，并要求缺失数据写「未取得」。该文件只在 lint_repair 与 platform_compile 阶段加载。
+
+### 新增：oh-story 盐言方法补充（v2.10.0）
+- 导语之后怎么接、卡点前留底牌、重头戏四拍、高潮底牌提前落地、结尾三种偷懒收法、同一件事说了三遍、审稿补三问、去味时保住盐言卖点：见 [references/oh-story-craft-supplement.md](references/oh-story-craft-supplement.md)（改写自 oh-story）。
+- 不改阶段地图、G1–G6、十维审稿、22 条清单和 38%–42% 试读卡点口径；不采用 oh-story 的平台数字。
