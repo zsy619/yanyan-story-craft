@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.10.0 · 2027-01-01
+- 萃取 oh-story（https://github.com/zenstory-ai/oh-story，commit `8db1929088b7aa46714470a4cf460ae01bd433c4`，MIT 许可证），新增 `references/oh-story-craft-supplement.md`：导语之后怎么接（不复述、不倒带重演）、卡点前留底牌、重头戏四拍、高潮底牌提前落地、结尾三种偷懒收法、同一件事说了三遍、审稿补三问、去味时保住盐言卖点。全部改写，不照抄原文，不收录题材包案例片段。
+- `SKILL.md` 标题版本号与文末「新增」小节同步，版本升至 2.10.0。`README.md` 加一行说明。
+- `references/stage-context-map.json` / `.md`：新文件挂到 draft_beat 与 lint_repair。
+- 未改脚本；不改 38%–42% 试读卡点、十维权重与 P0–P3；未采用 oh-story 的盐言字数与付费比例数字。
+
 ## 2.9.1 · 2026-12-26
 - 据 2026-12 月小说复盘，新增 `references/december-2026-review-lessons.md`：12 月盐言三篇拒因原文与对应自检方向、证据分级、审核结果台账、读者数据与关注口径、结论写法。
 - `references/stage-context-map.json` / `.md`：新文件挂到 lint_repair 与 platform_compile。`SKILL.md` 文件索引与新增小节加入口，版本升至 2.9.1。
